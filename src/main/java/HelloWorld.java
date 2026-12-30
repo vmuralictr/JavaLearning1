@@ -1,3 +1,4 @@
+import helpers.MathHelper;
 void main() {
     System.out.println("Hello, World!");
     Calculator calculator = new Calculator();
@@ -72,4 +73,56 @@ void main() {
 
     final int MAX_MARKS = 100;
     System.out.println(MAX_MARKS);
+
+    System.out.println(MathHelper.square(5));
+
+    Integer boxed =50;
+    int unboxed = boxed;
+    System.out.println(unboxed);
+
+    int number = Integer.parseInt("100");
+    System.out.println(number+1);
+    System.out.println(Integer.MAX_VALUE);
+
+    Box<String> nameBox = new Box<>("Murali");
+    Box<Integer> ageBox = new Box<>(25);
+
+    System.out.println(nameBox.getValue());
+    System.out.println(ageBox.getValue());
+
+    Path path = Path.of("notes.txt");
+    try {
+        Files.writeString(path,"Hello from Java\n I am learning files \n");
+        String content = Files.readString(path);
+
+        List<String> lines = Files.readAllLines(path);
+        System.out.println(lines.size());
+    }catch (IOException e){
+        System.out.println("Something went wrong"+e.getMessage());
+    }
+
+    Thread t1 = new Thread(new Task("Download"));
+    Thread t2 = new Thread(new Task("Music"));
+
+    t1.start();
+    t2.start();
+
+    try {
+        t1.join();
+        t2.join();
+    }catch (InterruptedException e){
+        System.out.println("Something went wrong"+e.getMessage());
+    }
+    System.out.println("All Done");
+
+    names.forEach(n -> System.out.println("Hi " + n));
+
+    List<String> bigNames = names.stream()
+            .filter(n -> n.length() > 3)
+            .map(n -> n.toUpperCase())
+            .toList();
+    System.out.println(bigNames);
+
+    int total = Arrays.stream(marks).sum();
+    System.out.println(total);
 }
